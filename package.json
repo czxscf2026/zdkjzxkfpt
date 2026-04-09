@@ -1,0 +1,73 @@
+{
+  "name": "lanshare",
+  "version": "1.0.0",
+  "description": "振东科技中心局域网共享软件",
+  "main": "electron-main.js",
+  "scripts": {
+    "start": "node server.js",
+    "electron": "electron .",
+    "build": "electron-builder --win",
+    "build:dir": "electron-builder --win --dir"
+  },
+  "author": "振东科技中心",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "multer": "^1.4.5-lts.1"
+  },
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.zhendong.lanshare",
+    "productName": "振东科技中心局域网共享软件",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!node_modules/*/{CHANGELOG.md,README.md,readme.md,LICENSE,license}",
+      "!node_modules/*/{test,tests,__tests__}",
+      "!node_modules/.bin",
+      "!dist",
+      "!.git",
+      "!*.log"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "public/icon256.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "public/icon256.png",
+      "uninstallerIcon": "public/icon256.png",
+      "installerHeaderIcon": "public/icon256.png",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "振东科技中心局域网共享软件"
+    },
+    "extraResources": [
+      {
+        "from": "public",
+        "to": "public"
+      },
+      {
+        "from": "data",
+        "to": "data"
+      },
+      {
+        "from": "uploads",
+        "to": "uploads"
+      }
+    ]
+  }
+}
